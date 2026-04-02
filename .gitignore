@@ -1,0 +1,7 @@
+target/
+.m2repo/
+.m2repo2/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal Entry | Quiet Pages Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="journal-detail">
+  <main class="shell shell--detail">
+    <section class="detail-card">
+      <div class="brand brand--compact">
+        <div class="brand-mark">Q</div>
+        <span class="brand-name">QuietPages</span>
+      </div>
+      <div class="detail-top">
+        <a class="back-link" href="portal.html">Back to journal list</a>
+        <button id="detail-logout-button" class="button button--ghost" type="button">Sign out</button>
+      </div>
+
+      <p id="detail-app-name" class="eyebrow">Quiet Pages Journal</p>
+      <h1 id="detail-title">Loading journal entry...</h1>
+      <p id="detail-meta" class="lede lede--compact"></p>
+      <p id="detail-message" class="form-message" aria-live="polite"></p>
+      <article id="detail-content" class="journal-body"></article>
+    </section>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>

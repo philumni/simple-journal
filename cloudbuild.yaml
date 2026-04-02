@@ -1,0 +1,82 @@
+substitutions:
+  _REGION: us-central1
+  _AR_REPO: journal-servlet
+  _SERVICE_NAME: quiet-pages-journal
+  _JOB_NAME: quiet-pages-journal-db-init
+  _DB_HOST: CHANGE_ME_DB_HOST
+  _DB_NAME: journal_app
+  _DB_USER_SECRET: quiet-pages-db-user
+  _DB_PASSWORD_SECRET: quiet-pages-db-password
+
+steps:
+  - id: Build DB init image
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - cloud/db-init/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-db-init:${SHORT_SHA}
+      - .
+
+  - id: Push DB init image
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-db-init:${SHORT_SHA}
+
+  - id: Deploy DB init job
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - jobs
+      - deploy
+      - ${_JOB_NAME}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-db-init:${SHORT_SHA}
+      - --region=${_REGION}
+      - --set-env-vars=DB_HOST=${_DB_HOST},DB_NAME=${_DB_NAME}
+      - --set-secrets=DB_USER=${_DB_USER_SECRET}:latest,DB_PASSWORD=${_DB_PASSWORD_SECRET}:latest
+
+  - id: Execute DB init job
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - jobs
+      - execute
+      - ${_JOB_NAME}
+      - --region=${_REGION}
+      - --wait
+
+  - id: Build app image
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-app:${SHORT_SHA}
+      - .
+
+  - id: Push app image
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-app:${SHORT_SHA}
+
+  - id: Deploy app service
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE_NAME}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-app:${SHORT_SHA}
+      - --platform=managed
+      - --region=${_REGION}
+      - --allow-unauthenticated
+      - --set-env-vars=JOURNAL_DB_URL=jdbc:mariadb://${_DB_HOST}:3306/${_DB_NAME}
+      - --set-secrets=JOURNAL_DB_USER=${_DB_USER_SECRET}:latest,JOURNAL_DB_PASSWORD=${_DB_PASSWORD_SECRET}:latest
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-db-init:${SHORT_SHA}
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/journal-app:${SHORT_SHA}

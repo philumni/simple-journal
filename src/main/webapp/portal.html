@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Journal | Quiet Pages Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="portal">
+  <main class="shell shell--portal">
+    <header class="portal-header">
+      <div>
+        <div class="brand brand--compact">
+          <div class="brand-mark">Q</div>
+          <span class="brand-name">QuietPages</span>
+        </div>
+        <p id="app-name" class="eyebrow">Quiet Pages Journal</p>
+        <h1 id="portal-name">Loading your journal...</h1>
+        <p id="portal-email" class="lede lede--compact"></p>
+      </div>
+      <button id="logout-button" class="button button--ghost" type="button">Sign out</button>
+    </header>
+
+    <section class="card card--wide">
+      <p class="eyebrow">New journal entry</p>
+      <h2>Write something worth keeping.</h2>
+      <form id="journal-form" class="form-stack">
+        <label>
+          <span>Title</span>
+          <input type="text" name="title" maxlength="120" required>
+        </label>
+
+        <label>
+          <span>Journal text</span>
+          <textarea name="content" rows="10" required></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="button button--primary" type="submit">Save journal entry</button>
+          <p id="journal-form-message" class="form-message" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="ledger ledger--journals">
+      <div class="ledger-head">
+        <div>
+          <h2>Your journal entries</h2>
+          <p>Each page shows four previews. Open any entry to read the full text.</p>
+        </div>
+        <div class="pagination">
+          <button id="previous-page-button" class="button button--ghost" type="button">Previous</button>
+          <span id="page-indicator" class="page-indicator">Page 1 of 1</span>
+          <button id="next-page-button" class="button button--ghost" type="button">Next</button>
+        </div>
+      </div>
+
+      <p id="portal-message" class="form-message" aria-live="polite"></p>
+
+      <div id="journal-grid" class="journal-grid">
+        <article class="journal-card journal-card--empty">
+          <p>Loading journal entries...</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
