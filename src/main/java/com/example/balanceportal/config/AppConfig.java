@@ -26,7 +26,7 @@ public final class AppConfig {
     }
 
     public static String appName() {
-        return env("JOURNAL_APP_NAME", "Quiet Pages Journal");
+        return env("JOURNAL_APP_NAME", "simple-journal");
     }
 
     public static String cloudSqlInstanceConnectionName() {

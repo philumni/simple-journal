@@ -10,6 +10,6 @@ FROM tomcat:10.1.42-jdk21-temurin
 ENV CATALINA_OPTS="-Djava.security.egd=file:/dev/./urandom"
 
 RUN rm -rf /usr/local/tomcat/webapps/*
-COPY --from=build /workspace/target/journal-servlet.war /usr/local/tomcat/webapps/ROOT.war
+COPY --from=build /workspace/target/simple-journal.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080

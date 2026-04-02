@@ -1,4 +1,4 @@
-# Quiet Pages Journal Servlet
+# simple-journal
 
 This project is a simple journal application built with:
 
@@ -99,7 +99,7 @@ mvn -B "-Dmaven.repo.local=.m2repo" clean package
 That creates:
 
 ```text
-target/journal-servlet.war
+target/simple-journal.war
 ```
 
 ## Database tables

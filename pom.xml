@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.example</groupId>
-  <artifactId>journal-servlet</artifactId>
+  <artifactId>simple-journal</artifactId>
   <version>1.0.0</version>
   <packaging>war</packaging>
 
@@ -47,7 +47,7 @@
   </dependencies>
 
   <build>
-    <finalName>journal-servlet</finalName>
+    <finalName>simple-journal</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
